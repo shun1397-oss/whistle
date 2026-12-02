@@ -70,6 +70,7 @@ h2{font-size:20px;margin:0 0 4px}
 .ch svg{width:14px;height:78px}.ch div{font-weight:700;font-size:14px;margin-top:4px}
 .how{color:var(--mut);font-size:15px;max-width:68ch}
 .how b{color:var(--ink)}
+.tune{margin-top:12px;border:1px solid #2d5a49;border-radius:12px;padding:10px 12px}.tune summary{cursor:pointer;min-height:32px;font-size:15px;color:#d8e3dd}.tune .tp{font-size:14px;color:#b9cbc2;margin:8px 0}.tune b{color:#f4f1e6}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--pan);color:#f4f1e6;border-top:1px solid #2d5a49;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.18)}
 .dock .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .dock .fn{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
@@ -106,9 +107,17 @@ h2{font-size:20px;margin:0 0 4px}
     <button class="chip" id="snd" aria-pressed="true">お手本の音</button>
     <button class="chip" id="cnt" aria-pressed="true">カウントを入れる</button>
     <button class="chip" id="expr" aria-pressed="true">笛らしい表情</button>
+    <button class="chip" id="pulse" aria-pressed="true">拍の音</button>
+    <button class="chip" id="ramp" aria-pressed="false">だんだん速く</button>
     <button class="chip" id="lead" aria-pressed="true">先読み 少し</button>
     <button class="chip" id="test">音のテスト</button>
   </div>
+  <details class="tune" id="tunebox"><summary>音の高さを自分の笛に合わせる <span id="cv"></span></summary>
+    <p class="tp">自分の笛で<b>いつもの強さ</b>で低いレ（全部塞ぐ）を吹きながら「マイクで合わせる」を押すと、お手本の高さを笛に合わせます。耳で合わせる場合は、基準のレを鳴らしながらスライダーを動かしてください。</p>
+    <div class="tg"><button class="chip" id="mic">マイクで合わせる</button><button class="chip" id="refd">基準のレを鳴らす</button><button class="chip" id="c0">0に戻す</button></div>
+    <label class="tempo" style="margin-top:8px"><span>低く</span><input type="range" id="cents" min="-60" max="60" step="1"><span>高く</span></label>
+    <div class="rng" id="micst"></div>
+  </details>
   <div class="rng" id="rng"></div>
   <div class="rng" id="ast" style="color:var(--acc)"></div>
 </div></section>
@@ -124,7 +133,7 @@ h2{font-size:20px;margin:0 0 4px}
   <p class="sub">●が塞ぐ穴、○が開ける穴。上の3つが左手、下の3つが右手です。↑の音は同じ指で息を少し強く。</p>
   <div class="chart" id="chart"></div>
   <h2 style="margin-top:28px">使い方</h2>
-  <p class="how">■で止めて▶を押すと、<b>止めた音から続きを再生</b>します（カウントの後に始まります）。音符をタップしてから▶を押せば、その音から再生できます。<b>小節番号</b>をタップするとその小節だけ、もう一つタップするとその間をくり返します。<b>音符</b>や運指表をタップすると、その音が鳴って運指が上に大きく出ます。<b>先読み</b>をオンにすると、光と運指図が音より少し早く進み、次の小節も点線の枠で先に示されます。◀ ▶で一音ずつ進めれば、速さを気にせず指の形を確かめられます。<b>笛らしい表情</b>をオンにすると、拍の頭の強弱、なめらかなつながり、ジグやポルカの跳ね、息の音とビブラートが付きます。オフにすると、一音ずつ均等なドレミに戻ります。<b>お手本の音</b>を切ると無音で光だけが進むので、自分の笛と合わせる練習に使えます。最初は速さ30〜45から始めましょう。</p>
+  <p class="how">■で止めて▶を押すと、<b>止めた音から続きを再生</b>します（カウントの後に始まります）。音符をタップしてから▶を押せば、その音から再生できます。<b>小節番号</b>をタップするとその小節だけ、もう一つタップするとその間をくり返します。<b>音符</b>や運指表をタップすると、その音が鳴って運指が上に大きく出ます。<b>先読み</b>をオンにすると、光と運指図が音より少し早く進み、次の小節も点線の枠で先に示されます。◀ ▶で一音ずつ進めれば、速さを気にせず指の形を確かめられます。<b>笛らしい表情</b>をオンにすると、拍の頭の強弱、なめらかなつながり、ジグやポルカの跳ね、息の音とビブラートが付きます。オフにすると、一音ずつ均等なドレミに戻ります。<b>拍の音</b>はメトロノームのように拍を刻みます。ゆっくり練習するときほど、拍の音に乗って吹くのがリズムを崩さないコツです。<b>だんだん速く</b>をオンにすると、くり返すたびに速さが3ずつ上がります。<b>お手本の音</b>を切ると無音で光だけが進むので、自分の笛と合わせる練習に使えます。最初は速さ30〜45から始めましょう。</p>
   <p class="how"><b>音が出ないとき</b>：iPhoneの消音スイッチ（マナーモード）がオンだと、このページの音は鳴りません。スイッチを切って、もう一度▶を押してください。</p>
 </div></section>
 
@@ -227,9 +236,11 @@ const SR=22050;
 let au=null,url=null,times=[],cin=0,total=0,t0=0,qi=0,curBar=-1,lead=store.get('lead',1);
 const LEADS=[['先読みなし',0],['先読み 少し',.5],['先読み 多め',1]];
 function wav(f32){const n=f32.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);const w=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,f32[i]));v.setInt16(44+i*2,x*32767,true)}return new Blob([buf],{type:'audio/wav'})}
-let loopAt=0,expr=store.get('expr',true);
+let loopAt=0,expr=store.get('expr',true),pulse=store.get('pulse',true),ramp=store.get('ramp',false),cents=store.get('cents',0);
+const fq=f=>f*Math.pow(2,cents/1200);
+const aon=()=>sound||pulse;
 const LILT={jig:[0,1.12,2,3],polka:[0,1.16,2],reel:[0,1.08,2]};
-function W(x){const P=LILT[T.feel],bt=T.beat;if(!expr||!P||P.length!==bt+1)return x;const b=Math.floor(x/bt+1e-9),r=x-b*bt;const i=Math.min(bt-1,Math.floor(r)),fr=r-i;return b*bt+P[i]+(P[i+1]-P[i])*fr}
+function W(x){const P=LILT[T.feel],bt=T.beat;if(!expr||!P||P.length!==bt+1)return x;const b=Math.floor(x/bt+1e-9),r=x-b*bt;const i=Math.min(bt-1,Math.floor(r)),fr=r-i;const amt=Math.min(1,Math.max(.25,(bpm-40)/50));const v=P[i]+(P[i+1]-P[i])*fr;return b*bt+r+amt*(v-r)}
 const onBeat=o=>Math.abs(o/T.beat-Math.round(o/T.beat))<1e-6;
 function render(from){
   const e=eighth(),bt=T.beat*e;times=[];cin=countIn?T.cb*bt:0;let t=cin;
@@ -238,15 +249,18 @@ function render(from){
   loopAt=cin;
   if(from>rS){loopAt=t;for(let i=rS;i<rE;i++)push(i)}
   total=t;const out=new Float32Array(Math.ceil((total+.1)*SR));
-  if(countIn&&sound){Array.from({length:T.cb},(_,k)=>k*bt).forEach((ct,k)=>{const s0=Math.floor(ct*SR),len=Math.floor(.05*SR),fr=k?1000:1500;for(let j=0;j<len;j++){out[s0+j]+=(Math.sin(2*Math.PI*fr*j/SR)>0?.12:-.12)*(1-j/len)}})}
+  if(countIn&&aon()){Array.from({length:T.cb},(_,k)=>k*bt).forEach((ct,k)=>{const s0=Math.floor(ct*SR),len=Math.floor(.05*SR),fr=k?1000:1500;for(let j=0;j<len;j++){out[s0+j]+=(Math.sin(2*Math.PI*fr*j/SR)>0?.12:-.12)*(1-j/len)}})}
+  if(!aon())return out;
+  if(pulse){const click=(tt,acc)=>{const s0=Math.floor(tt*SR),len=Math.floor(.035*SR),fr=acc?1250:900,am=acc?.13:.08;for(let j=0;j<len&&s0+j<out.length;j++){out[s0+j]+=Math.sin(2*Math.PI*fr*j/SR)*am*Math.pow(1-j/len,3)}};
+    times.forEach(({i,t})=>{const n=notes[i];for(let bp=Math.ceil(n.off/T.beat-1e-9)*T.beat;bp<n.off+n.d-1e-9;bp+=T.beat){click(t+(W(bp)-W(n.off))*e,bp===0)}})}
   if(!sound)return out;
-  if(!expr){times.forEach(({i,t})=>{const f=N[notes[i].n].f,dur=Math.max(.06,notes[i].d*e*.92),s0=Math.floor(t*SR),len=Math.floor(dur*SR),at=Math.floor(.025*SR),rl=Math.floor(.04*SR);let ph=0;const inc=f/SR;for(let j=0;j<len;j++){ph+=inc;if(ph>=1)ph-=1;const sine=Math.sin(2*Math.PI*ph),tri=ph<.5?4*ph-1:3-4*ph;const env=j<at?j/at:j>len-rl?(len-j)/rl:1;out[s0+j]+=(sine+.25*tri)*.3*env}});return out}
+  if(!expr){times.forEach(({i,t})=>{const f=fq(N[notes[i].n].f),dur=Math.max(.06,notes[i].d*e*.92),s0=Math.floor(t*SR),len=Math.floor(dur*SR),at=Math.floor(.025*SR),rl=Math.floor(.04*SR);let ph=0;const inc=f/SR;for(let j=0;j<len;j++){ph+=inc;if(ph>=1)ph-=1;const sine=Math.sin(2*Math.PI*ph),tri=ph<.5?4*ph-1:3-4*ph;const env=j<at?j/at:j>len-rl?(len-j)/rl:1;out[s0+j]+=(sine+.25*tri)*.3*env}});return out}
   const air=T.feel==='air';
   const dipOf=k=>{if(k>=times.length)return 0;const n=notes[times[k].i];if(k===0)return 0;const p=notes[times[k-1].i];if(p.n===n.n)return .03;if(onBeat(n.off))return air?.7:.45;return air?.92:.8};
   const accOf=n=>n.off===0?1:onBeat(n.off)?(air?.93:.86):(air?.86:.72);
   let ph=0,vp=0,l1=0,l2=0;const TP=2*Math.PI;
   for(let k=0;k<times.length;k++){
-    const n=notes[times[k].i],f=N[n.n].f,tEnd=k+1<times.length?times[k+1].t:total;
+    const n=notes[times[k].i],f=fq(N[n.n].f),tEnd=k+1<times.length?times[k+1].t:total;
     const s0=Math.floor(times[k].t*SR),s1=Math.floor(tEnd*SR),len=s1-s0,dur=len/SR;
     const dip=dipOf(k),nd=dipOf(k+1),last=k+1>=times.length;
     const amp=.34*accOf(n)*(N[n.n].hi?.9:1),rise=dip<.1?.028:.018,fall=last?.07:.012;
@@ -265,12 +279,13 @@ function render(from){
   }
   return out;
 }
-function now(){return au&&sound?au.currentTime:(performance.now()-t0)/1000}
+function now(){return au&&aon()?au.currentTime:(performance.now()-t0)/1000}
 function noteAt(x){let k=-1;for(let j=0;j<times.length;j++){if(times[j].t<=x)k=j;else break}return k}
 function frame(){
   let tt=now();
   const endAt=loop?total:(loopAt>cin?loopAt:total);
-  if(loop&&tt>=total-.02){if(au&&sound){try{au.currentTime=loopAt}catch(e){}}else{t0=performance.now()-loopAt*1000}tt=loopAt}
+  if(loop&&ramp&&tt>=total-.02&&bpm<120){stop(true);bpm=Math.min(120,bpm+3);bpmIn.value=bpm;showBpm();store.set('bpm',bpm);setCursor(rS);start(true);return}
+  if(loop&&tt>=total-.02){if(au&&aon()){try{au.currentTime=loopAt}catch(e){}}else{t0=performance.now()-loopAt*1000}tt=loopAt}
   let look=tt+LEADS[lead][1]*T.beat*eighth();
   if(look>=total){look=loop?loopAt+(look-total):total}
   const k=noteAt(Math.min(look,loop?total:endAt-.001));
@@ -278,16 +293,16 @@ function frame(){
   if(!loop&&tt>=endAt){stop(true);setCursor(rS);return}
   raf=requestAnimationFrame(frame);
 }
-function start(){
+function start(noCount){
   if(playing)return;
   if(cursor<bars[sel.from].start||cursor>=bars[sel.to].end){sel={from:0,to:bars.length-1};pending=null;markSel()}
   rS=bars[sel.from].start;rE=bars[sel.to].end;
   const from=(cursor>=rS&&cursor<rE)?cursor:rS;
-  const data=render(from);
+  const keepC=countIn;if(noCount===true)countIn=false;const data=render(from);countIn=keepC;
   if(!au){au=document.createElement('audio');au.setAttribute('playsinline','');au.preload='auto';document.body.appendChild(au)}
   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(wav(data));
   au.src=url;au.currentTime=0;qi=0;curBar=-1;playing=true;
-  if(sound){const p=au.play();if(p&&p.catch)p.catch(err=>{$('ast').textContent='音を再生できませんでした。もう一度▶を押してください。';stop()})}
+  if(aon()){const p=au.play();if(p&&p.catch)p.catch(err=>{$('ast').textContent='音を再生できませんでした。もう一度▶を押してください。';stop()})}
   t0=performance.now();$('ast').textContent='';
   raf=requestAnimationFrame(frame);
   setPlayUI(true);
@@ -300,7 +315,7 @@ function stop(ended){
 }
 function restartIfPlaying(){if(playing){stop();start()}}
 function testTone(){playOne(783.99)}
-function playOne(fr){const f=new Float32Array(Math.floor(.7*SR));const len=f.length;let ph=0;for(let j=0;j<len;j++){ph+=fr/SR;if(ph>=1)ph-=1;const env=Math.min(1,j/500,(len-j)/1200);const tri=ph<.5?4*ph-1:3-4*ph;f[j]=(Math.sin(2*Math.PI*ph)+.25*tri)*.32*env}if(!au){au=document.createElement('audio');au.setAttribute('playsinline','');document.body.appendChild(au)}if(playing)stop();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(wav(f));au.src=url;const p=au.play();if(p&&p.catch)p.catch(()=>{$('ast').textContent='音を再生できませんでした'})}
+function playOne(fr,secs){fr=fq(fr);const f=new Float32Array(Math.floor((secs||.7)*SR));const len=f.length;let ph=0;for(let j=0;j<len;j++){ph+=fr/SR;if(ph>=1)ph-=1;const env=Math.min(1,j/500,(len-j)/1200);const tri=ph<.5?4*ph-1:3-4*ph;f[j]=(Math.sin(2*Math.PI*ph)+.25*tri)*.32*env}if(!au){au=document.createElement('audio');au.setAttribute('playsinline','');document.body.appendChild(au)}if(playing)stop();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(wav(f));au.src=url;const p=au.play();if(p&&p.catch)p.catch(()=>{$('ast').textContent='音を再生できませんでした'})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
 
 function setPlayUI(on){$('play').textContent=on?'■ 止める':'▶ 再生';const f=$('fplay');f.textContent=on?'■':'▶';f.setAttribute('aria-label',on?'止める':'再生');f.classList.toggle('on',on)}
@@ -321,6 +336,8 @@ tog('loop',()=>loop,v=>{loop=v;store.set('loop',v);restartIfPlaying()});
 tog('snd',()=>sound,v=>{sound=v;store.set('sound',v);restartIfPlaying()});
 tog('cnt',()=>countIn,v=>{countIn=v;store.set('cnt',v);restartIfPlaying()});
 tog('expr',()=>expr,v=>{expr=v;store.set('expr',v);restartIfPlaying()});
+tog('pulse',()=>pulse,v=>{pulse=v;store.set('pulse',v);restartIfPlaying()});
+tog('ramp',()=>ramp,v=>{ramp=v;store.set('ramp',v);if(v&&!loop){loop=true;store.set('loop',true);$('loop').setAttribute('aria-pressed','true')}});
 $('parts').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;const was=playing;if(was)stop();sel={from:+b.dataset.f,to:+b.dataset.t};pending=null;markSel();setCursor(bars[sel.from].start);if(was)start()});
 $('tab').addEventListener('click',e=>{
   const bn=e.target.closest('.bn');
@@ -334,6 +351,35 @@ $('chart').addEventListener('click',e=>{const c=e.target.closest('.ch');if(c)pla
 $('bigsvg').addEventListener('click',()=>{if(!playing)playOne(N[notes[cursor].n].f)});
 const ld=$('lead');const showLead=()=>{ld.textContent=LEADS[lead][0];ld.setAttribute('aria-pressed',String(lead>0))};showLead();ld.addEventListener('click',()=>{lead=(lead+1)%LEADS.length;store.set('lead',lead);showLead()});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;if(e.key===' '){e.preventDefault();playing?stop():start()}else if(e.key==='ArrowRight'){if(playing)stop();setCursor(cursor+1,true)}else if(e.key==='ArrowLeft'){if(playing)stop();setCursor(cursor-1,true)}});
+const cIn=$('cents');const showC=()=>{cIn.value=cents;$('cv').textContent=cents===0?'（今：±0）':`（今：${cents>0?'+':''}${cents}）`};showC();
+cIn.addEventListener('input',()=>{cents=+cIn.value;store.set('cents',cents);showC()});
+cIn.addEventListener('change',restartIfPlaying);
+$('c0').addEventListener('click',()=>{cents=0;store.set('cents',0);showC();restartIfPlaying()});
+$('refd').addEventListener('click',()=>playOne(N.D.f,2.5));
+function detect(buf,sr){let rms=0;for(const x of buf)rms+=x*x;rms=Math.sqrt(rms/buf.length);if(rms<.01)return 0;
+  const minL=Math.floor(sr/2300),maxL=Math.ceil(sr/480),n=buf.length-maxL;const r=[];let best=0;
+  for(let L=minL;L<=maxL;L++){let s=0,a=0,b=0;for(let i=0;i<n;i++){s+=buf[i]*buf[i+L];a+=buf[i]*buf[i];b+=buf[i+L]*buf[i+L]}const v=s/Math.sqrt(a*b+1e-12);r[L]=v;if(v>best)best=v}
+  if(best<.85)return 0;let L=minL;for(;L<=maxL;L++){if(r[L]>.92*best&&r[L]>=(r[L-1]||0)&&r[L]>=(r[L+1]||0))break}
+  if(L>=maxL)return 0;const y0=r[L-1]||r[L],y1=r[L],y2=r[L+1]||r[L],den=y0-2*y1+y2,sh=den?(.5*(y0-y2)/den):0;return sr/(L+sh)}
+let micBusy=false;
+$('mic').addEventListener('click',async()=>{
+  const st=$('micst');if(micBusy)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent='この画面ではマイクが使えません。ホーム画面のアプリ版で試すか、スライダーで合わせてください。';return}
+  if(playing)stop();micBusy=true;let stream,ac;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){st.textContent='マイクが使えませんでした。許可を確認するか、スライダーで合わせてください。';micBusy=false;return}
+  ac=new(window.AudioContext||window.webkitAudioContext)();try{await ac.resume()}catch(e){}
+  const src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=4096;src.connect(an);
+  const buf=new Float32Array(an.fftSize),got=[],names=Object.keys(N),t0m=performance.now();
+  st.textContent='聞いています… 低いレを、いつもの強さで伸ばして吹いてください。';
+  const fin=()=>{stream.getTracks().forEach(t=>t.stop());try{ac.close()}catch(e){}micBusy=false;
+    if(got.length<8){st.textContent='うまく聞き取れませんでした。笛をスマホに近づけて、もう一度試してください。';return}
+    got.sort((a,b)=>a-b);const med=got[Math.floor(got.length/2)];cents=Math.max(-60,Math.min(60,Math.round(med)));store.set('cents',cents);showC();
+    st.textContent=`あなたの笛は基準より ${cents>0?'+':''}${cents} セント${cents===0?'（ぴったり）':cents>0?'高め':'低め'}でした。お手本をこの高さに合わせました。`};
+  const tick=()=>{an.getFloatTimeDomainData(buf);const f=detect(buf,ac.sampleRate);
+    if(f){let bk='D',bd=1e9;for(const k of names){const d=Math.abs(1200*Math.log2(f/N[k].f));if(d<bd){bd=d;bk=k}}const c=1200*Math.log2(f/N[bk].f);got.push(c);st.textContent=`聞こえた音：${N[bk].j}　${c>0?'+':''}${Math.round(c)} セント`}
+    if(performance.now()-t0m>5000||got.length>=60){fin();return}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+});
 build();
 }
 </script>
