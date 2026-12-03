@@ -1,6 +1,6 @@
 // カレンダー Service Worker
 // アプリを更新したら、この番号を1つ上げてください。
-const VERSION = 'calendar-v1';
+const VERSION = 'calendar-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
