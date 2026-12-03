@@ -134,7 +134,7 @@ h2{font-size:20px;margin:0 0 4px}
   <p class="sub">●が塞ぐ穴、○が開ける穴。上の3つが左手、下の3つが右手です。↑の音は同じ指で息を少し強く。</p>
   <div class="chart" id="chart"></div>
   <h2 style="margin-top:28px">使い方</h2>
-  <p class="how">■で止めて▶を押すと、<b>止めた音から続きを再生</b>します（カウントの後に始まります）。音符をタップしてから▶を押せば、その音から再生できます。<b>小節番号</b>をタップするとその小節だけ、もう一つタップするとその間をくり返します。<b>音符</b>や運指表をタップすると、その音が鳴って運指が上に大きく出ます。<b>先読み</b>をオンにすると、光と運指図が音より少し早く進み、次の小節も点線の枠で先に示されます。◀ ▶で一音ずつ進めれば、速さを気にせず指の形を確かめられます。<b>音の区切り</b>は、「はっきり」だと一音ずつ舌で区切り、短い音は短く・長い音は長く聞こえるので、ゆっくり練習でリズムを取りやすくなります。慣れてきたら「なめらか」で本来の流れるような吹き方に。<b>笛らしい表情</b>をオンにすると、拍の頭の強弱、なめらかなつながり、ジグやポルカの跳ね、息の音とビブラートが付きます。オフにすると、一音ずつ均等なドレミに戻ります。<b>拍の音</b>はメトロノームのように拍を刻みます。ゆっくり練習するときほど、拍の音に乗って吹くのがリズムを崩さないコツです。<b>だんだん速く</b>をオンにすると、くり返すたびに速さが3ずつ上がります。<b>お手本の音</b>を切ると無音で光だけが進むので、自分の笛と合わせる練習に使えます。最初は速さ30〜45から始めましょう。</p>
+  <p class="how">■で止めて▶を押すと、<b>止めた音から続きを再生</b>します（カウントの後に始まります）。音符をタップしてから▶を押せば、その音から再生できます。<b>小節番号</b>をタップするとその小節だけ、もう一つタップするとその間をくり返します。<b>音符</b>や運指表をタップすると、その音が鳴って運指が上に大きく出ます。<b>先読み</b>をオンにすると、光と運指図が音より少し早く進み、次の小節も点線の枠で先に示されます。◀ ▶で一音ずつ進めれば、速さを気にせず指の形を確かめられます。<b>音の区切り</b>は、「はっきり」だと一音ずつ舌で区切り、短い音は短く・長い音は長く聞こえるので、ゆっくり練習でリズムを取りやすくなります。慣れてきたら「なめらか」で本来の流れるような吹き方に。<b>笛らしい表情</b>をオンにすると、拍の頭の強弱、なめらかなつながり、ジグやポルカの跳ね、息の音とビブラートが付きます。オフにすると、一音ずつ均等なドレミに戻ります。練習帳を開いている間は、画面が暗くなりません（開いたら画面のどこかを一度タップしてください）。<b>拍の音</b>はメトロノームのように拍を刻みます。ゆっくり練習するときほど、拍の音に乗って吹くのがリズムを崩さないコツです。<b>だんだん速く</b>をオンにすると、くり返すたびに速さが3ずつ上がります。<b>お手本の音</b>を切ると無音で光だけが進むので、自分の笛と合わせる練習に使えます。最初は速さ30〜45から始めましょう。</p>
   <p class="how"><b>音が出ないとき</b>：iPhoneの消音スイッチ（マナーモード）がオンだと、このページの音は鳴りません。スイッチを切って、もう一度▶を押してください。</p>
 </div></section>
 
@@ -385,6 +385,18 @@ $('mic').addEventListener('click',async()=>{
     if(performance.now()-t0m>5000||got.length>=60){fin();return}requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
 });
+// 練習帳を開いている間は画面を暗くしない（Wake Lock＋iPhone向けの無音動画）
+let wl=null,nsv=null;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function lockOn(){
+  if(document.hidden)return;
+  let ok=false;
+  try{if('wakeLock' in navigator){if(!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}ok=true}}catch(e){wl=null}
+  if(!ok||isIOS){try{if(!nsv){nsv=document.createElement('video');nsv.setAttribute('playsinline','');nsv.setAttribute('muted','');nsv.muted=true;nsv.loop=true;nsv.src='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMpbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlN0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHLbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABdm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAATZzdGJsAAAAtnN0c2QAAAAAAAAAAQAAAKZhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALGF2Y0MBQsAK/+EAFWdCwAraewEQAAADABAAAAMAIPEiagEABGjOPIAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAAKdAAACnQAAAAYc3R0cwAAAAAAAAABAAAAAgAAQAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAABxzdHNjAAAAAAAAAAEAAAABAAAAAgAAAAEAAAAcc3RzegAAAAAAAAAAAAAAAgAAApMAAAAKAAAAFHN0Y28AAAAAAAAAAQAAA1kAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYwLjE2LjEwMAAAAAhmcmVlAAACpW1kYXQAAAJ8BgX//3jcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MCByZWY9MSBkZWJsb2NrPTE6LTM6LTMgYW5hbHlzZT0weDE6MHgxIG1lPWhleCBzdWJtZT0yIHBzeT0xIHBzeV9yZD0yLjAwOjAuNzAgbWl4ZWRfcmVmPTAgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0wIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PTAgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBzdGl0Y2hhYmxlPTEgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4yMACAAAAAD2WIhAazn///D0UAAVefgAAAAAZBmiAaznU=';nsv.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';document.body.appendChild(nsv)}if(nsv.paused){const p=nsv.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+}
+['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,lockOn,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)lockOn()});
+lockOn();
 build();
 }
 </script>
