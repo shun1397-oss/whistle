@@ -1,6 +1,6 @@
 // ホイッスル練習帳 Service Worker
 // 曲を追加したら、この番号を1つ上げてからアップロードしてください。
-const VERSION = 'whistle-v6';
+const VERSION = 'whistle-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
