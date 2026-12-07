@@ -131,7 +131,7 @@ h2{font-size:20px;margin:0 0 4px}
 
 <section class="band"><div class="wrap">
   <h2>運指表（D管）</h2>
-  <p class="sub">●が塞ぐ穴、○が開ける穴。上の3つが左手、下の3つが右手です。↑の音は同じ指で息を少し強く。</p>
+  <p class="sub">●が塞ぐ穴、○が開ける穴。上の3つが左手、下の3つが右手です。↑の音は基本的に同じ指で息を少し強く。レ↑・ド↑・ド#↑だけは指使いが変わるので図で確認してください。運指はタップすると鳴ります。</p>
   <div class="chart" id="chart"></div>
   <h2 style="margin-top:28px">使い方</h2>
   <p class="how">■で止めて▶を押すと、<b>止めた音から続きを再生</b>します（カウントの後に始まります）。音符をタップしてから▶を押せば、その音から再生できます。<b>小節番号</b>をタップするとその小節だけ、もう一つタップするとその間をくり返します。<b>音符</b>や運指表をタップすると、その音が鳴って運指が上に大きく出ます。<b>先読み</b>をオンにすると、光と運指図が音より少し早く進み、次の小節も点線の枠で先に示されます。◀ ▶で一音ずつ進めれば、速さを気にせず指の形を確かめられます。<b>音の区切り</b>は、「はっきり」だと一音ずつ舌で区切り、短い音は短く・長い音は長く聞こえるので、ゆっくり練習でリズムを取りやすくなります。慣れてきたら「なめらか」で本来の流れるような吹き方に。<b>笛らしい表情</b>をオンにすると、拍の頭の強弱、なめらかなつながり、ジグやポルカの跳ね、息の音とビブラートが付きます。オフにすると、一音ずつ均等なドレミに戻ります。練習帳を開いている間は、画面が暗くなりません（開いたら画面のどこかを一度タップしてください）。<b>拍の音</b>はメトロノームのように拍を刻みます。ゆっくり練習するときほど、拍の音に乗って吹くのがリズムを崩さないコツです。<b>だんだん速く</b>をオンにすると、くり返すたびに速さが3ずつ上がります。<b>お手本の音</b>を切ると無音で光だけが進むので、自分の笛と合わせる練習に使えます。最初は速さ30〜45から始めましょう。</p>
@@ -147,7 +147,7 @@ h2{font-size:20px;margin:0 0 4px}
 <script>
 {
 const N={D:{j:'レ',f:587.33,h:'111111'},E:{j:'ミ',f:659.25,h:'111110'},F:{j:'ファ#',f:739.99,h:'111100'},G:{j:'ソ',f:783.99,h:'111000'},A:{j:'ラ',f:880,h:'110000'},B:{j:'シ',f:987.77,h:'100000'},C:{j:'ド#',f:1108.73,h:'000000'},X:{j:'ド',f:1046.5,h:'011000'},
-d:{j:'レ↑',f:1174.66,h:'011111',hi:1},e:{j:'ミ↑',f:1318.51,h:'111110',hi:1},f:{j:'ファ#↑',f:1479.98,h:'111100',hi:1},g:{j:'ソ↑',f:1567.98,h:'111000',hi:1},a:{j:'ラ↑',f:1760,h:'110000',hi:1},b:{j:'シ↑',f:1975.53,h:'100000',hi:1}};
+d:{j:'レ↑',f:1174.66,h:'011111',hi:1},e:{j:'ミ↑',f:1318.51,h:'111110',hi:1},f:{j:'ファ#↑',f:1479.98,h:'111100',hi:1},g:{j:'ソ↑',f:1567.98,h:'111000',hi:1},a:{j:'ラ↑',f:1760,h:'110000',hi:1},b:{j:'シ↑',f:1975.53,h:'100000',hi:1},Y:{j:'ド↑',f:2093.0,h:'010111',hi:1},Z:{j:'ド#↑',f:2217.46,h:'000000',hi:1}};
 const TUNES=[
  {id:'scale',feel:'none',name:'① 音階練習（D管）',beat:3,cb:2,meta:'まずはここから。全部塞いだレから一本ずつ指を離していきます。',parts:[
   {name:'上り',bars:['D3 E3','F3 G3','A3 B3','C3 d3']},
@@ -218,7 +218,7 @@ function drawBig(){
   <text x="80" y="128" text-anchor="middle" fill="#b9cbc2" font-size="16">吹き口</text>`;
   $('nm').textContent=n.j;$('fnm').textContent=n.j;$('fmini').innerHTML=mini(n.h);$('fnx').textContent=nx?`次 ${N[nx.n].j}`:'';
   $('nx').textContent=nx?`次：${N[nx.n].j}`:'最後の音';
-  $('hint').textContent=nt.n==='X'?'ド（♮）：笛によっては一番上を半分だけ塞ぐ方がきれいに鳴ります':nt.n==='d'?'一番上の穴だけ開けて、息を少し強く':n.hi?'低い音と同じ指で、息を少し強く':nt.d>1?'長めに伸ばす音':'';
+  $('hint').textContent=nt.n==='Y'?'ド↑（♮）：○●○｜●●●で息を強く。笛によって合いにくい音です':nt.n==='Z'?'ド#↑：全部開けて、息を強く':nt.n==='X'?'ド（♮）：笛によっては一番上を半分だけ塞ぐ方がきれいに鳴ります':nt.n==='d'?'一番上の穴だけ開けて、息を少し強く':n.hi?'低い音と同じ指で、息を少し強く':nt.d>1?'長めに伸ばす音':'';
 }
 function setCursor(i,scroll){
   cursor=Math.max(0,Math.min(notes.length-1,i));
@@ -351,7 +351,7 @@ $('tab').addEventListener('click',e=>{
 });
 const ts=$('tune');ts.innerHTML=TUNES.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');ts.value=tune;
 ts.addEventListener('change',()=>{stop();tune=ts.value;store.set('tune',tune);build()});
-$('chart').innerHTML=['D','E','F','G','A','B','X','C','d','e','f','g','a','b'].map(k=>`<button class="ch" data-k="${k}" aria-label="${N[k].j}を鳴らす">${mini(N[k].h)}<div>${N[k].j}</div></button>`).join('');
+$('chart').innerHTML=['D','E','F','G','A','B','X','C','d','e','f','g','a','b','Y','Z'].map(k=>`<button class="ch" data-k="${k}" aria-label="${N[k].j}を鳴らす">${mini(N[k].h)}<div>${N[k].j}</div></button>`).join('');
 $('chart').addEventListener('click',e=>{const c=e.target.closest('.ch');if(c)playOne(N[c.dataset.k].f)});
 $('bigsvg').addEventListener('click',()=>{if(!playing)playOne(N[notes[cursor].n].f)});
 const ld=$('lead');const showLead=()=>{ld.textContent=LEADS[lead][0];ld.setAttribute('aria-pressed',String(lead>0))};showLead();ld.addEventListener('click',()=>{lead=(lead+1)%LEADS.length;store.set('lead',lead);showLead()});
