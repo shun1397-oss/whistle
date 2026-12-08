@@ -147,7 +147,7 @@ h2{font-size:20px;margin:0 0 4px}
 <script>
 {
 const N={D:{j:'レ',f:587.33,h:'111111'},E:{j:'ミ',f:659.25,h:'111110'},F:{j:'ファ#',f:739.99,h:'111100'},G:{j:'ソ',f:783.99,h:'111000'},A:{j:'ラ',f:880,h:'110000'},B:{j:'シ',f:987.77,h:'100000'},C:{j:'ド#',f:1108.73,h:'000000'},X:{j:'ド',f:1046.5,h:'011000'},
-d:{j:'レ↑',f:1174.66,h:'011111',hi:1},e:{j:'ミ↑',f:1318.51,h:'111110',hi:1},f:{j:'ファ#↑',f:1479.98,h:'111100',hi:1},g:{j:'ソ↑',f:1567.98,h:'111000',hi:1},a:{j:'ラ↑',f:1760,h:'110000',hi:1},b:{j:'シ↑',f:1975.53,h:'100000',hi:1},Y:{j:'ド↑',f:2093.0,h:'010111',hi:1},Z:{j:'ド#↑',f:2217.46,h:'000000',hi:1}};
+d:{j:'レ↑',f:1174.66,h:'011111',hi:1},e:{j:'ミ↑',f:1318.51,h:'111110',hi:1},f:{j:'ファ#↑',f:1479.98,h:'111100',hi:1},g:{j:'ソ↑',f:1567.98,h:'111000',hi:1},a:{j:'ラ↑',f:1760,h:'110000',hi:1},b:{j:'シ↑',f:1975.53,h:'100000',hi:1},Y:{j:'ド↑',f:2093.0,h:'010111',hi:1},Z:{j:'ド#↑',f:2217.46,h:'000000',hi:1},W:{j:'レ#↑',f:1244.51,h:'111112',hi:1}};
 const TUNES=[
  {id:'scale',feel:'none',name:'① 音階練習（D管）',beat:3,cb:2,meta:'まずはここから。低いレから高いド#まで2オクターブを上り下りし、最後に「ド」と「ド#」の吹き分けを練習します。高い音は息を少し強く。',parts:[
   {name:'上り（低い音）',bars:['D3 E3','F3 G3','A3 B3','C3 d3']},
@@ -182,6 +182,13 @@ const TUNES=[
  {id:'anne',feel:'reel',name:'⑩ Saint Anne\'s Reel',beat:2,cb:4,meta:'リール（4/4）・Dメジャー。指が速く動く曲。ゆっくりから。伝統曲。',parts:[
   {name:'Aパート',bars:['f2 f g f e d B','A2 F2 F2 F A','B2 G2 G3 B','A2 F2 F2 d e','f2 f g f e d B','A2 F2 F3 d','B C d B C d e C','d2 f d d2 a g']},
   {name:'Bパート',bars:['f2 f g f e d f','a2 g f g2 e f','g2 e C A C e g','b2 a2 a2 d e','f2 f g f e d f','a2 g2 g2 e f','g2 e C A C e C','d2 f d d4']}]},
+ {id:'brian',feel:'jig',name:'⑪ Brian Boru\'s March',beat:3,cb:2,meta:'アイルランドの古い行進曲（6/8）・短調。伝説の王ブライアン・ボルーの名を持つ、重厚で迫力のある曲。Cパートは高い音へ一気に跳ね上がります。伝統曲。',parts:[
+  {name:'Aパート',bars:['G1.5 F.5 E E2 B','G1.5 F.5 E E2 A','F1.5 E.5 D D2 A','F1.5 E.5 D D2 B','G1.5 F.5 E E2 B','G1.5 F.5 E E3','E G A B2 A','G.5 E1.5 E E2 B']},
+  {name:'Bパート',bars:['D G A B2 A','B2 A B A G','D F G A2 F','A2 F A F D','E G A B2 A','B2 A B A G','E G A B2 A','G.5 E1.5 E E3']},
+  {name:'Cパート',bars:['G F E e2 e','G F E e2 e','F E D d2 d','F E D d2 d','G F E e2 e','G F E e2 e','E G A B2 A','G F E E3']}]},
+ {id:'minstrel',feel:'none',name:'⑫ The Minstrel Boy',beat:2,cb:4,meta:'戦いに向かう若い吟遊詩人の歌（4/4）・Gメジャー。勇ましく哀愁のある曲。「ド（♮）」と、一番下の穴を半分塞ぐ「レ#↑」が出てきます。伝統曲。',parts:[
+  {name:'前半',bars:['G3 A X B A D','B2 d2 g2 f g','e2 d2 B X d B','A4 G3 D','G3 A X B A D','B2 d2 g2 f g','e2 d2 B X d B','A4 G3 d']},
+  {name:'後半',bars:['g2 f2 e2 f g','f2 e2 d3 W','e3 B B2 W2','e d e f g3 g','G3 A X B A D','B2 d2 g2 f g','e2 d2 B X d B','A4 G4']}]},
  // ===== クリスマス（ここから。消すときはこのブロックを丸ごと削除） =====
  {id:'x-deck',cat:'xmas',feel:'none',name:'Deck the Halls（ひいらぎかざろう）',beat:2,cb:4,meta:'ウェールズ民謡のクリスマス曲（4/4）。明るく弾むように。「ド（♮）」と「ド#」の両方が出てきます。',parts:[
   {name:'前半',bars:['d3 X1 B2 A2','G2 A2 B2 G2','A1 B1 X1 A1 B3 A1','G2 F2 G4','d3 X1 B2 A2','G2 A2 B2 G2','A1 B1 X1 A1 B3 A1','G2 F2 G4']},
@@ -206,7 +213,7 @@ let tune=store.get('tune','kesh'),T=null,bpm=store.get('bpm',45),loop=store.get(
 let notes=[],bars=[],parts=[],sel={from:0,to:0},pending=null,cursor=0;
 let raf=0,rS=0,rE=0,playing=false;
 
-function mini(h){let s='';const ys=[6,18,30,46,58,70];for(let k=0;k<6;k++){const c=h[k]==='1';s+=`<circle cx="7" cy="${ys[k]}" r="5" fill="${c?'currentColor':'none'}" stroke="currentColor" stroke-width="1.5"/>`}return `<svg viewBox="0 0 14 78" aria-hidden="true">${s}</svg>`}
+function mini(h){let s='';const ys=[6,18,30,46,58,70];for(let k=0;k<6;k++){const c=h[k]==='1',y=ys[k];s+=h[k]==='2'?`<circle cx="7" cy="${y}" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 ${y}A5 5 0 0 0 12 ${y}Z" fill="currentColor"/>`:`<circle cx="7" cy="${y}" r="5" fill="${c?'currentColor':'none'}" stroke="currentColor" stroke-width="1.5"/>`}return `<svg viewBox="0 0 14 78" aria-hidden="true">${s}</svg>`}
 
 function build(){
   const t=TUNES.find(x=>x.id===tune)||TUNES[0];tune=t.id;T=t;
@@ -229,7 +236,7 @@ function markSel(){
 function drawBig(){
   const nt=notes[cursor],n=N[nt.n],nx=notes[cursor+1];
   const xs=[250,312,374,470,532,594];let holes='';
-  xs.forEach((x,k)=>{holes+=n.h[k]==='1'?`<circle cx="${x}" cy="72" r="20" fill="#e0b23c"/><circle cx="${x}" cy="72" r="20" fill="none" stroke="#1c1608" stroke-opacity=".35" stroke-width="2"/>`:`<circle cx="${x}" cy="72" r="9" fill="#2a2f2c"/><circle cx="${x}" cy="72" r="13" fill="none" stroke="#f4f1e6" stroke-opacity=".9" stroke-width="2"/>`});
+  xs.forEach((x,k)=>{holes+=n.h[k]==='2'?`<circle cx="${x}" cy="72" r="20" fill="#2a2f2c"/><path d="M${x-20} 72A20 20 0 0 0 ${x+20} 72Z" fill="#e0b23c"/><circle cx="${x}" cy="72" r="20" fill="none" stroke="#f4f1e6" stroke-opacity=".9" stroke-width="2"/>`:n.h[k]==='1'?`<circle cx="${x}" cy="72" r="20" fill="#e0b23c"/><circle cx="${x}" cy="72" r="20" fill="none" stroke="#1c1608" stroke-opacity=".35" stroke-width="2"/>`:`<circle cx="${x}" cy="72" r="9" fill="#2a2f2c"/><circle cx="${x}" cy="72" r="13" fill="none" stroke="#f4f1e6" stroke-opacity=".9" stroke-width="2"/>`});
   $('bigsvg').innerHTML=`<defs><linearGradient id="sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f2"/><stop offset=".45" stop-color="#b9c0bd"/><stop offset="1" stop-color="#7d8682"/></linearGradient></defs>
   <rect x="150" y="50" width="520" height="44" rx="10" fill="url(#sv)"/>
   <rect x="18" y="42" width="150" height="60" rx="14" fill="#1b1d1c"/><rect x="128" y="60" width="26" height="22" rx="3" fill="#0b0c0b"/>
@@ -238,7 +245,7 @@ function drawBig(){
   <text x="80" y="128" text-anchor="middle" fill="#b9cbc2" font-size="16">吹き口</text>`;
   $('nm').textContent=n.j;$('fnm').textContent=n.j;$('fmini').innerHTML=mini(n.h);$('fnx').textContent=nx?`次 ${N[nx.n].j}`:'';
   $('nx').textContent=nx?`次：${N[nx.n].j}`:'最後の音';
-  $('hint').textContent=nt.n==='Y'?'ド↑（♮）：○●○｜●●●で息を強く。笛によって合いにくい音です':nt.n==='Z'?'ド#↑：全部開けて、息を強く':nt.n==='X'?'ド（♮）：笛によっては一番上を半分だけ塞ぐ方がきれいに鳴ります':nt.n==='d'?'一番上の穴だけ開けて、息を少し強く':n.hi?'低い音と同じ指で、息を少し強く':nt.d>1?'長めに伸ばす音':'';
+  $('hint').textContent=nt.n==='W'?'レ#↑：一番下の穴を半分だけ塞いで、息を強く（図の半分塗りが半分塞ぐ穴）':nt.n==='Y'?'ド↑（♮）：○●○｜●●●で息を強く。笛によって合いにくい音です':nt.n==='Z'?'ド#↑：全部開けて、息を強く':nt.n==='X'?'ド（♮）：笛によっては一番上を半分だけ塞ぐ方がきれいに鳴ります':nt.n==='d'?'一番上の穴だけ開けて、息を少し強く':n.hi?'低い音と同じ指で、息を少し強く':nt.d>1?'長めに伸ばす音':'';
 }
 function setCursor(i,scroll){
   cursor=Math.max(0,Math.min(notes.length-1,i));
@@ -371,7 +378,7 @@ $('tab').addEventListener('click',e=>{
 });
 const ts=$('tune');{const opt=t=>`<option value="${t.id}">${t.name}</option>`;const base=TUNES.filter(t=>!t.cat),xm=TUNES.filter(t=>t.cat==='xmas');ts.innerHTML=`<optgroup label="練習曲">${base.map(opt).join('')}</optgroup>`+(xm.length?`<optgroup label="クリスマス">${xm.map(opt).join('')}</optgroup>`:'')}ts.value=tune;
 ts.addEventListener('change',()=>{stop();tune=ts.value;store.set('tune',tune);build()});
-$('chart').innerHTML=['D','E','F','G','A','B','X','C','d','e','f','g','a','b','Y','Z'].map(k=>`<button class="ch" data-k="${k}" aria-label="${N[k].j}を鳴らす">${mini(N[k].h)}<div>${N[k].j}</div></button>`).join('');
+$('chart').innerHTML=['D','E','F','G','A','B','X','C','d','W','e','f','g','a','b','Y','Z'].map(k=>`<button class="ch" data-k="${k}" aria-label="${N[k].j}を鳴らす">${mini(N[k].h)}<div>${N[k].j}</div></button>`).join('');
 $('chart').addEventListener('click',e=>{const c=e.target.closest('.ch');if(c)playOne(N[c.dataset.k].f)});
 $('bigsvg').addEventListener('click',()=>{if(!playing)playOne(N[notes[cursor].n].f)});
 const ld=$('lead');const showLead=()=>{ld.textContent=LEADS[lead][0];ld.setAttribute('aria-pressed',String(lead>0))};showLead();ld.addEventListener('click',()=>{lead=(lead+1)%LEADS.length;store.set('lead',lead);showLead()});
